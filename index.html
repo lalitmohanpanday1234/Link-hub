@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Social Links Hub</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: #1a1a2e;
+            color: #eee;
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        /* ----- HEADER ----- */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e1306c, #c13584);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* ----- SEARCH BAR ----- */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: box-shadow 0.3s;
+        }
+
+        body.dark-mode .search-box {
+            background: #2d2d44;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .search-box i {
+            color: #888;
+            margin-right: 0.6rem;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 1rem;
+            width: 200px;
+            transition: width 0.3s;
+            color: inherit;
+        }
+
+        .search-box input:focus {
+            width: 280px;
+        }
+
+        body.dark-mode .search-box input {
+            color: #eee;
+        }
+
+        /* ----- DARK TOGGLE ----- */
+        .toggle-btn {
+            background: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            color: #222;
+        }
+
+        body.dark-mode .toggle-btn {
+            background: #2d2d44;
+            color: #eee;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .toggle-btn:hover {
+            transform: scale(1.04);
+        }
+
+        /* ----- FILTER TABS ----- */
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            padding: 0.6rem 1rem;
+            border-radius: 60px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: background 0.3s;
+        }
+
+        body.dark-mode .filter-tabs {
+            background: #252540;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .filter-tabs button {
+            padding: 0.4rem 1.2rem;
+            border: none;
+            border-radius: 30px;
+            background: transparent;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.25s;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        body.dark-mode .filter-tabs button {
+            color: #aaa;
+        }
+
+        .filter-tabs button:hover {
+            background: rgba(0,0,0,0.04);
+            transform: translateY(-1px);
+        }
+
+        body.dark-mode .filter-tabs button:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .filter-tabs button.active {
+            background: #e1306c;
+            color: white;
+            box-shadow: 0 4px 12px rgba(225, 48, 108, 0.25);
+        }
+
+        body.dark-mode .filter-tabs button.active {
+            background: #e1306c;
+            color: white;
+        }
+
+        .filter-tabs button i {
+            font-size: 1rem;
+        }
+
+        /* Platform-specific active colors (optional accent) */
+        .filter-tabs button[data-platform="youtube"].active {
+            background: #ff0000;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
+        }
+        .filter-tabs button[data-platform="snapchat"].active {
+            background: #fffc00;
+            color: #000;
+            box-shadow: 0 4px 12px rgba(255, 252, 0, 0.3);
+        }
+        .filter-tabs button[data-platform="telegram"].active {
+            background: #0088cc;
+            box-shadow: 0 4px 12px rgba(0, 136, 204, 0.25);
+        }
+        .filter-tabs button[data-platform="instagram"].active {
+            background: #e1306c;
+            box-shadow: 0 4px 12px rgba(225, 48, 108, 0.25);
+        }
+
+        /* ----- STATS ----- */
+        .stats {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .stats {
+            color: #aaa;
+        }
+
+        /* ----- GRID ----- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* ----- CARD ----- */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem 1.2rem 1.2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            transition: transform 0.25s ease, box-shadow 0.3s, background 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        body.dark-mode .card {
+            background: #252540;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            border-color: #3a3a5a;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.10);
+        }
+
+        body.dark-mode .card:hover {
+            box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Card Header */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-header .platform-icon {
+            font-size: 2rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        /* Platform Icon Colors */
+        .platform-instagram .platform-icon { color: #e1306c; }
+        .platform-youtube .platform-icon { color: #ff0000; }
+        .platform-snapchat .platform-icon { color: #fffc00; text-shadow: 0 0 4px rgba(0,0,0,0.2); }
+        body.dark-mode .platform-snapchat .platform-icon { color: #fffc00; text-shadow: 0 0 8px rgba(255,252,0,0.3); }
+        .platform-telegram .platform-icon { color: #0088cc; }
+
+        .card-header .info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-header .handle {
+            font-weight: 600;
+            font-size: 1.05rem;
+            word-break: break-all;
+            color: #1a1a2e;
+        }
+
+        body.dark-mode .card-header .handle {
+            color: #eee;
+        }
+
+        .card-header .platform-tag {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.15rem 0.6rem;
+            border-radius: 30px;
+            background: #f0f2f5;
+            color: #666;
+            margin-left: 0.3rem;
+        }
+
+        body.dark-mode .card-header .platform-tag {
+            background: #3a3a5a;
+            color: #aaa;
+        }
+
+        .card-header .username {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 0.05rem;
+            word-break: break-all;
+        }
+
+        body.dark-mode .card-header .username {
+            color: #aaa;
+        }
+
+        /* Card Actions - Only 3 buttons */
+        .card-actions {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .card-actions button,
+        .card-actions a {
+            flex: 1;
+            min-width: 70px;
+            padding: 0.55rem 0.8rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            text-decoration: none;
+            transition: 0.2s;
+            background: #f0f2f5;
+            color: #222;
+        }
+
+        body.dark-mode .card-actions button,
+        body.dark-mode .card-actions a {
+            background: #3a3a5a;
+            color: #eee;
+        }
+
+        .card-actions .copy-btn {
+            background: #e1306c;
+            color: white;
+        }
+
+        .card-actions .copy-btn:hover {
+            background: #c1255a;
+            transform: scale(0.97);
+        }
+
+        .card-actions .preview-btn {
+            background: #1e88e5;
+            color: white;
+        }
+
+        .card-actions .preview-btn:hover {
+            background: #1565c0;
+            transform: scale(0.97);
+        }
+
+        .card-actions .visit-btn {
+            background: #34a853;
+            color: white;
+        }
+
+        .card-actions .visit-btn:hover {
+            background: #2c8f47;
+            transform: scale(0.97);
+        }
+
+        /* ----- COPY POPUP (Dropdown) ----- */
+        .copy-popup {
+            position: absolute;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: white;
+            border-radius: 16px;
+            padding: 0.6rem;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            gap: 0.4rem;
+            min-width: 160px;
+            z-index: 100;
+            animation: popupIn 0.2s ease forwards;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        body.dark-mode .copy-popup {
+            background: #2d2d44;
+            border-color: #3a3a5a;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        }
+
+        .copy-popup.active {
+            display: flex;
+        }
+
+        @keyframes popupIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) scale(0.9) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) scale(1) translateY(0);
+            }
+        }
+
+        .copy-popup::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 8px solid transparent;
+            border-top-color: white;
+        }
+
+        body.dark-mode .copy-popup::after {
+            border-top-color: #2d2d44;
+        }
+
+        .copy-popup button {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 12px;
+            background: #f0f2f5;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: 0.2s;
+            color: #222;
+            width: 100%;
+            text-align: left;
+        }
+
+        body.dark-mode .copy-popup button {
+            background: #3a3a5a;
+            color: #eee;
+        }
+
+        .copy-popup button:hover {
+            background: #e1306c;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .copy-popup button i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .copy-popup .popup-link-btn i {
+            color: #e1306c;
+        }
+
+        .copy-popup .popup-handle-btn i {
+            color: #8e44ad;
+        }
+
+        .copy-popup button:hover i {
+            color: white !important;
+        }
+
+        .card {
+            position: relative;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #222;
+            color: #fff;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            font-size: 0.95rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.4s ease;
+            pointer-events: none;
+            z-index: 999;
+            max-width: 90%;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body.dark-mode .toast {
+            background: #eee;
+            color: #222;
+        }
+
+        /* ----- PREVIEW MODAL ----- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 28px;
+            max-width: 420px;
+            width: 100%;
+            padding: 2rem 1.8rem 1.8rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            animation: modalPop 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        body.dark-mode .modal-box {
+            background: #2d2d44;
+            color: #eee;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-box .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #888;
+            transition: 0.2s;
+        }
+
+        .modal-box .close-modal:hover {
+            color: #e1306c;
+            transform: rotate(90deg);
+        }
+
+        .modal-box .modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .modal-box .modal-handle {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .modal-box .modal-url {
+            font-size: 0.9rem;
+            color: #777;
+            word-break: break-all;
+            margin-bottom: 1.2rem;
+        }
+
+        body.dark-mode .modal-box .modal-url {
+            color: #aaa;
+        }
+
+        .modal-box .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .modal-box .modal-actions a,
+        .modal-box .modal-actions button {
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .modal-box .modal-visit {
+            background: #34a853;
+            color: white;
+        }
+
+        .modal-box .modal-visit:hover {
+            background: #2c8f47;
+        }
+
+        .modal-box .modal-copy-link {
+            background: #e1306c;
+            color: white;
+        }
+
+        .modal-box .modal-copy-link:hover {
+            background: #c1255a;
+        }
+
+        .modal-box .modal-copy-handle {
+            background: #8e44ad;
+            color: white;
+        }
+
+        .modal-box .modal-copy-handle:hover {
+            background: #732d91;
+        }
+
+        /* No results */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 0;
+            font-size: 1.2rem;
+            color: #888;
+        }
+
+        body.dark-mode .no-results {
+            color: #aaa;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.6rem; }
+            .search-box input { width: 130px; }
+            .search-box input:focus { width: 180px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .modal-box { padding: 1.5rem; }
+            .card-actions button,
+            .card-actions a {
+                font-size: 0.78rem;
+                padding: 0.5rem 0.5rem;
+                min-width: 60px;
+            }
+            .copy-popup {
+                min-width: 140px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .filter-tabs {
+                border-radius: 30px;
+                padding: 0.5rem 0.8rem;
+                gap: 0.3rem;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+            .filter-tabs button {
+                padding: 0.3rem 0.9rem;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1><i class="fas fa-link" style="margin-right: 0.4rem;"></i> Link Hub</h1>
+            <div class="header-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search profiles..." />
+                </div>
+                <button class="toggle-btn" id="darkToggle">
+                    <i class="fas fa-moon"></i> <span>Dark</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div class="filter-tabs" id="filterTabs">
+            <button class="active" data-platform="all"><i class="fas fa-th-list"></i> All</button>
+            <button data-platform="instagram"><i class="fab fa-instagram"></i> Instagram</button>
+            <button data-platform="youtube"><i class="fab fa-youtube"></i> YouTube</button>
+            <button data-platform="snapchat"><i class="fab fa-snapchat"></i> Snapchat</button>
+            <button data-platform="telegram"><i class="fab fa-telegram"></i> Telegram</button>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats" id="stats">Showing <span id="countDisplay">0</span> profiles</div>
+
+        <!-- CARD GRID -->
+        <div class="card-grid" id="cardGrid"></div>
+
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- PREVIEW MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <div class="modal-icon" id="modalIcon"><i class="fab fa-instagram"></i></div>
+            <div class="modal-handle" id="modalHandle">@username</div>
+            <div class="modal-url" id="modalUrl">https://instagram.com/...</div>
+            <div class="modal-actions">
+                <a href="#" target="_blank" class="modal-visit" id="modalVisitBtn"><i class="fas fa-external-link-alt"></i> Visit</a>
+                <button class="modal-copy-link" id="modalCopyLinkBtn"><i class="fas fa-link"></i> Copy Link</button>
+                <button class="modal-copy-handle" id="modalCopyHandleBtn"><i class="fas fa-at"></i> Copy Handle</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ----------------------------------------------
+        // DATA – All Platforms
+        // ----------------------------------------------
+        const profiles = [
+            // ----- INSTAGRAM -----
+            { handle: "humanitywood", url: "https://www.instagram.com/humanitywood", platform: "Instagram" },
+            { handle: "savehumanity_now", url: "https://www.instagram.com/savehumanity_now", platform: "Instagram" },
+            { handle: "books.forpurpose", url: "https://www.instagram.com/books.forpurpose", platform: "Instagram" },
+            { handle: "____.unfiltered", url: "https://www.instagram.com/____.unfiltered", platform: "Instagram" },
+            { handle: "films.forpurpose", url: "https://www.instagram.com/films.forpurpose", platform: "Instagram" },
+            { handle: "deepmeaning.project", url: "https://www.instagram.com/deepmeaning.project", platform: "Instagram" },
+            { handle: "____.perspectives", url: "https://www.instagram.com/____.perspectives", platform: "Instagram" },
+            { handle: "_xxucky", url: "https://www.instagram.com/_xxucky", platform: "Instagram" },
+            { handle: "shark_.slayer_99", url: "https://www.instagram.com/shark_.slayer_99", platform: "Instagram" },
+            
+            // ----- YOUTUBE -----
+            { handle: "wearemature", url: "https://youtube.com/@wearemature", platform: "YouTube" },
+            { handle: "darksideof-india", url: "https://youtube.com/@darksideof-india", platform: "YouTube" },
+            { handle: "youtubeplaylisthindi", url: "https://youtube.com/@youtubeplaylisthindi", platform: "YouTube" },
+            { handle: "humanitywood_yt", url: "https://youtube.com/@humanitywood", platform: "YouTube" },
+            
+            // ----- SNAPCHAT -----
+            { handle: "lalit.lalit123", url: "https://www.snapchat.com/add/lalit.lalit123", platform: "Snapchat" },
+            
+            // ----- TELEGRAM -----
+            { handle: "Aham_bhrahmasmi", url: "https://t.me/Aham_bhrahmasmi", platform: "Telegram" },
+            { handle: "One_in_a_millio_nn", url: "https://t.me/One_in_a_millio_nn", platform: "Telegram" },
+            { handle: "nothing4nothingg", url: "https://t.me/nothing4nothingg", platform: "Telegram" }
+        ];
+
+        // Platform-specific icon map
+        const platformIcons = {
+            'Instagram': 'fa-instagram',
+            'YouTube': 'fa-youtube',
+            'Snapchat': 'fa-snapchat',
+            'Telegram': 'fa-telegram'
+        };
+
+        // ----------------------------------------------
+        // DOM REFS
+        // ----------------------------------------------
+        const grid = document.getElementById('cardGrid');
+        const searchInput = document.getElementById('searchInput');
+        const countDisplay = document.getElementById('countDisplay');
+        const toast = document.getElementById('toast');
+        const darkToggle = document.getElementById('darkToggle');
+        const filterTabs = document.getElementById('filterTabs');
+
+        // Modal refs
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalHandle = document.getElementById('modalHandle');
+        const modalUrl = document.getElementById('modalUrl');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalVisitBtn = document.getElementById('modalVisitBtn');
+        const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
+        const modalCopyHandleBtn = document.getElementById('modalCopyHandleBtn');
+
+        // ----------------------------------------------
+        // STATE
+        // ----------------------------------------------
+        let currentPlatform = 'all';
+
+        // ----------------------------------------------
+        // RENDER FUNCTION
+        // ----------------------------------------------
+        function renderCards(searchText = '', platform = 'all') {
+            const query = searchText.toLowerCase().trim();
+            
+            const filtered = profiles.filter(p => {
+                const matchesSearch = p.handle.toLowerCase().includes(query) || p.url.toLowerCase().includes(query);
+                const matchesPlatform = platform === 'all' || p.platform.toLowerCase() === platform.toLowerCase();
+                return matchesSearch && matchesPlatform;
+            });
+
+            countDisplay.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="no-results"><i class="fas fa-search" style="font-size:2rem;opacity:0.4;"></i><br/>No profiles found</div>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach((p, index) => {
+                const displayHandle = p.handle;
+                const platformClass = p.platform.toLowerCase();
+                const iconClass = platformIcons[p.platform] || 'fa-link';
+                // For YouTube, handle display might have @, but we show as is.
+                // Build the display username (remove @ for clean look if needed, but keeping original)
+                const displayUrl = p.url.replace('https://', '').replace('http://', '');
+                
+                html += `
+                    <div class="card platform-${platformClass}" data-index="${index}">
+                        <div class="card-header">
+                            <div class="platform-icon"><i class="fab ${iconClass}"></i></div>
+                            <div class="info">
+                                <div class="handle">
+                                    @${displayHandle}
+                                    <span class="platform-tag">${p.platform}</span>
+                                </div>
+                                <div class="username">${displayUrl}</div>
+                            </div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="copy-btn" data-url="${p.url}" data-handle="${displayHandle}">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                            <button class="preview-btn" data-url="${p.url}" data-handle="${displayHandle}" data-platform="${p.platform}">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <a href="${p.url}" target="_blank" class="visit-btn">
+                                <i class="fas fa-external-link-alt"></i> Visit
+                            </a>
+                        </div>
+                        <!-- Copy Popup -->
+                        <div class="copy-popup" id="popup-${index}">
+                            <button class="popup-link-btn" data-url="${p.url}" data-handle="${displayHandle}">
+                                <i class="fas fa-link"></i> Full Link
+                            </button>
+                            <button class="popup-handle-btn" data-handle="${displayHandle}">
+                                <i class="fas fa-at"></i> @Handle
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            grid.innerHTML = html;
+        }
+
+        // ----------------------------------------------
+        // TOAST
+        // ----------------------------------------------
+        let toastTimer = null;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // ----------------------------------------------
+        // COPY FUNCTION
+        // ----------------------------------------------
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg))
+                    .catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('Failed to copy');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ----------------------------------------------
+        // CLOSE ALL POPUPS
+        // ----------------------------------------------
+        function closeAllPopups() {
+            document.querySelectorAll('.copy-popup.active').forEach(p => p.classList.remove('active'));
+        }
+
+        // ----------------------------------------------
+        // MODAL LOGIC
+        // ----------------------------------------------
+        let currentModalHandle = '';
+        let currentModalUrl = '';
+
+        function openModal(handle, url, platform) {
+            currentModalHandle = handle;
+            currentModalUrl = url;
+            modalHandle.textContent = `@${handle}`;
+            modalUrl.textContent = url;
+            modalVisitBtn.href = url;
+            
+            // Set icon
+            const iconClass = platformIcons[platform] || 'fa-link';
+            modalIcon.innerHTML = `<i class="fab ${iconClass}"></i>`;
+            
+            modalOverlay.classList.add('active');
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        // ----------------------------------------------
+        // EVENT DELEGATION
+        // ----------------------------------------------
+        grid.addEventListener('click', (e) => {
+            const target = e.target.closest('button, a');
+            if (!target) return;
+
+            // ----- COPY BUTTON (toggle popup) -----
+            if (target.classList.contains('copy-btn')) {
+                e.stopPropagation();
+                const card = target.closest('.card');
+                if (!card) return;
+                const popup = card.querySelector('.copy-popup');
+                if (!popup) return;
+
+                closeAllPopups();
+                popup.classList.toggle('active');
+                return;
+            }
+
+            // ----- PREVIEW BUTTON -----
+            if (target.classList.contains('preview-btn')) {
+                const url = target.getAttribute('data-url');
+                const handle = target.getAttribute('data-handle');
+                const platform = target.getAttribute('data-platform');
+                closeAllPopups();
+                openModal(handle, url, platform);
+                return;
+            }
+
+            // ----- POPUP LINK BUTTON -----
+            if (target.classList.contains('popup-link-btn') || target.closest('.popup-link-btn')) {
+                const btn = target.classList.contains('popup-link-btn') ? target : target.closest('.popup-link-btn');
+                const url = btn.getAttribute('data-url');
+                const handle = btn.getAttribute('data-handle');
+                copyToClipboard(url, `✅ Link copied: @${handle}`);
+                closeAllPopups();
+                return;
+            }
+
+            // ----- POPUP HANDLE BUTTON -----
+            if (target.classList.contains('popup-handle-btn') || target.closest('.popup-handle-btn')) {
+                const btn = target.classList.contains('popup-handle-btn') ? target : target.closest('.popup-handle-btn');
+                const handle = btn.getAttribute('data-handle');
+                copyToClipboard(`@${handle}`, `✅ Handle copied: @${handle}`);
+                closeAllPopups();
+                return;
+            }
+        });
+
+        // Click outside to close popups
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.copy-popup') && !e.target.closest('.copy-btn')) {
+                closeAllPopups();
+            }
+        });
+
+        // ----------------------------------------------
+        // FILTER LOGIC
+        // ----------------------------------------------
+        filterTabs.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const platform = btn.getAttribute('data-platform');
+            if (!platform) return;
+
+            // Update active class
+            filterTabs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            currentPlatform = platform;
+            renderCards(searchInput.value, currentPlatform);
+            closeAllPopups();
+        });
+
+        // ----------------------------------------------
+        // MODAL EVENTS
+        // ----------------------------------------------
+        closeModalBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        modalCopyLinkBtn.addEventListener('click', () => {
+            if (currentModalUrl) {
+                copyToClipboard(currentModalUrl, `✅ Link copied: @${currentModalHandle}`);
+            }
+        });
+
+        modalCopyHandleBtn.addEventListener('click', () => {
+            if (currentModalHandle) {
+                copyToClipboard(`@${currentModalHandle}`, `✅ Handle copied: @${currentModalHandle}`);
+            }
+        });
+
+        // ----------------------------------------------
+        // DARK MODE TOGGLE
+        // ----------------------------------------------
+        let darkMode = false;
+        darkToggle.addEventListener('click', () => {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-mode', darkMode);
+            darkToggle.innerHTML = darkMode 
+                ? '<i class="fas fa-sun"></i> <span>Light</span>' 
+                : '<i class="fas fa-moon"></i> <span>Dark</span>';
+            localStorage.setItem('darkMode', darkMode ? 'true' : 'false');
+        });
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            darkMode = true;
+            document.body.classList.add('dark-mode');
+            darkToggle.innerHTML = '<i class="fas fa-sun"></i> <span>Light</span>';
+        }
+
+        // ----------------------------------------------
+        // SEARCH
+        // ----------------------------------------------
+        searchInput.addEventListener('input', (e) => {
+            renderCards(e.target.value, currentPlatform);
+            closeAllPopups();
+        });
+
+        // ----------------------------------------------
+        // INIT
+        // ----------------------------------------------
+        renderCards();
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeAllPopups();
+            }
+        });
+    </script>
+
+</body>
+</html>
