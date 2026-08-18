@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Social Links Hub</title>
+    <title>Social Links Hub - Tags</title>
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
@@ -30,7 +30,7 @@
         }
 
         .container {
-            max-width: 1300px;
+            max-width: 1400px;
             width: 100%;
         }
 
@@ -125,85 +125,162 @@
             transform: scale(1.04);
         }
 
-        /* ----- FILTER TABS ----- */
-        .filter-tabs {
+        /* ----- FILTER SECTION ----- */
+        .filter-section {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.6rem;
+            gap: 1.5rem;
             margin-bottom: 1.5rem;
             background: white;
-            padding: 0.6rem 1rem;
-            border-radius: 60px;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.04);
             transition: background 0.3s;
+            align-items: flex-start;
         }
 
-        body.dark-mode .filter-tabs {
+        body.dark-mode .filter-section {
             background: #252540;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }
 
-        .filter-tabs button {
-            padding: 0.4rem 1.2rem;
-            border: none;
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .filter-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #888;
+        }
+
+        body.dark-mode .filter-group label {
+            color: #aaa;
+        }
+
+        /* Platform Filter */
+        .platform-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .platform-filters button {
+            padding: 0.3rem 1rem;
+            border: 2px solid #e0e0e0;
             border-radius: 30px;
             background: transparent;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
             transition: 0.25s;
             color: #666;
             display: flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.3rem;
         }
 
-        body.dark-mode .filter-tabs button {
+        body.dark-mode .platform-filters button {
+            border-color: #3a3a5a;
             color: #aaa;
         }
 
-        .filter-tabs button:hover {
-            background: rgba(0,0,0,0.04);
+        .platform-filters button:hover {
+            border-color: #e1306c;
             transform: translateY(-1px);
         }
 
-        body.dark-mode .filter-tabs button:hover {
-            background: rgba(255,255,255,0.05);
-        }
-
-        .filter-tabs button.active {
+        .platform-filters button.active {
             background: #e1306c;
-            color: white;
-            box-shadow: 0 4px 12px rgba(225, 48, 108, 0.25);
-        }
-
-        body.dark-mode .filter-tabs button.active {
-            background: #e1306c;
+            border-color: #e1306c;
             color: white;
         }
 
-        .filter-tabs button i {
-            font-size: 1rem;
-        }
-
-        /* Platform-specific active colors (optional accent) */
-        .filter-tabs button[data-platform="youtube"].active {
+        .platform-filters button[data-platform="youtube"].active {
             background: #ff0000;
-            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
+            border-color: #ff0000;
         }
-        .filter-tabs button[data-platform="snapchat"].active {
+        .platform-filters button[data-platform="snapchat"].active {
             background: #fffc00;
+            border-color: #fffc00;
             color: #000;
-            box-shadow: 0 4px 12px rgba(255, 252, 0, 0.3);
         }
-        .filter-tabs button[data-platform="telegram"].active {
+        .platform-filters button[data-platform="telegram"].active {
             background: #0088cc;
-            box-shadow: 0 4px 12px rgba(0, 136, 204, 0.25);
+            border-color: #0088cc;
         }
-        .filter-tabs button[data-platform="instagram"].active {
-            background: #e1306c;
-            box-shadow: 0 4px 12px rgba(225, 48, 108, 0.25);
+
+        /* Tag Filters - Checkbox Style */
+        .tag-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
         }
+
+        .tag-filters .tag-option {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #666;
+            background: transparent;
+            user-select: none;
+        }
+
+        body.dark-mode .tag-filters .tag-option {
+            border-color: #3a3a5a;
+            color: #aaa;
+        }
+
+        .tag-filters .tag-option:hover {
+            border-color: #8e44ad;
+            transform: translateY(-1px);
+        }
+
+        .tag-filters .tag-option.active {
+            background: #8e44ad;
+            border-color: #8e44ad;
+            color: white;
+        }
+
+        .tag-filters .tag-option input[type="checkbox"] {
+            display: none;
+        }
+
+        .tag-filters .tag-option .tag-badge {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: rgba(0,0,0,0.06);
+        }
+
+        body.dark-mode .tag-filters .tag-option .tag-badge {
+            background: rgba(255,255,255,0.06);
+        }
+
+        .tag-filters .tag-option.active .tag-badge {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Tag Colors */
+        .tag-imp { background: #e74c3c; color: white; }
+        .tag-personal { background: #3498db; color: white; }
+        .tag-music { background: #9b59b6; color: white; }
+        .tag-creator { background: #f39c12; color: white; }
+        .tag-mlm { background: #e67e22; color: white; }
+        .tag-group { background: #1abc9c; color: white; }
 
         /* ----- STATS ----- */
         .stats {
@@ -219,7 +296,7 @@
         /* ----- GRID ----- */
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 1.8rem;
         }
 
@@ -254,18 +331,19 @@
         /* Card Header */
         .card-header {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 0.8rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
         }
 
         .card-header .platform-icon {
-            font-size: 2rem;
-            width: 40px;
+            font-size: 1.8rem;
+            width: 36px;
             text-align: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
         }
 
-        /* Platform Icon Colors */
         .platform-instagram .platform-icon { color: #e1306c; }
         .platform-youtube .platform-icon { color: #ff0000; }
         .platform-snapchat .platform-icon { color: #fffc00; text-shadow: 0 0 4px rgba(0,0,0,0.2); }
@@ -288,56 +366,56 @@
             color: #eee;
         }
 
-        .card-header .platform-tag {
-            font-size: 0.65rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 0.15rem 0.6rem;
-            border-radius: 30px;
-            background: #f0f2f5;
-            color: #666;
-            margin-left: 0.3rem;
-        }
-
-        body.dark-mode .card-header .platform-tag {
-            background: #3a3a5a;
-            color: #aaa;
-        }
-
-        .card-header .username {
-            font-size: 0.75rem;
+        .card-header .url-display {
+            font-size: 0.7rem;
             color: #888;
-            margin-top: 0.05rem;
             word-break: break-all;
         }
 
-        body.dark-mode .card-header .username {
+        body.dark-mode .card-header .url-display {
             color: #aaa;
         }
 
-        /* Card Actions - Only 3 buttons */
+        /* Tags on Card */
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin: 0.3rem 0 0.6rem 0;
+        }
+
+        .card-tags .tag {
+            display: inline-block;
+            padding: 0.1rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Card Actions */
         .card-actions {
             display: flex;
             gap: 0.6rem;
-            margin-top: 0.6rem;
+            margin-top: 0.4rem;
             flex-wrap: wrap;
         }
 
         .card-actions button,
         .card-actions a {
             flex: 1;
-            min-width: 70px;
-            padding: 0.55rem 0.8rem;
+            min-width: 65px;
+            padding: 0.5rem 0.6rem;
             border: none;
             border-radius: 30px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 500;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
+            gap: 0.3rem;
             text-decoration: none;
             transition: 0.2s;
             background: #f0f2f5;
@@ -380,7 +458,7 @@
             transform: scale(0.97);
         }
 
-        /* ----- COPY POPUP (Dropdown) ----- */
+        /* ----- COPY POPUP ----- */
         .copy-popup {
             position: absolute;
             bottom: calc(100% + 12px);
@@ -467,23 +545,15 @@
             text-align: center;
         }
 
-        .copy-popup .popup-link-btn i {
-            color: #e1306c;
-        }
-
-        .copy-popup .popup-handle-btn i {
-            color: #8e44ad;
-        }
-
-        .copy-popup button:hover i {
-            color: white !important;
-        }
+        .copy-popup .popup-link-btn i { color: #e1306c; }
+        .copy-popup .popup-handle-btn i { color: #8e44ad; }
+        .copy-popup button:hover i { color: white !important; }
 
         .card {
             position: relative;
         }
 
-        /* Toast Notification */
+        /* ----- TOAST ----- */
         .toast {
             position: fixed;
             bottom: 30px;
@@ -512,7 +582,7 @@
             color: #222;
         }
 
-        /* ----- PREVIEW MODAL ----- */
+        /* ----- MODAL ----- */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -583,11 +653,27 @@
             font-size: 0.9rem;
             color: #777;
             word-break: break-all;
-            margin-bottom: 1.2rem;
+            margin-bottom: 0.5rem;
         }
 
         body.dark-mode .modal-box .modal-url {
             color: #aaa;
+        }
+
+        .modal-box .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-box .modal-tags .tag {
+            padding: 0.1rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
         }
 
         .modal-box .modal-actions {
@@ -613,28 +699,19 @@
             background: #34a853;
             color: white;
         }
-
-        .modal-box .modal-visit:hover {
-            background: #2c8f47;
-        }
+        .modal-box .modal-visit:hover { background: #2c8f47; }
 
         .modal-box .modal-copy-link {
             background: #e1306c;
             color: white;
         }
-
-        .modal-box .modal-copy-link:hover {
-            background: #c1255a;
-        }
+        .modal-box .modal-copy-link:hover { background: #c1255a; }
 
         .modal-box .modal-copy-handle {
             background: #8e44ad;
             color: white;
         }
-
-        .modal-box .modal-copy-handle:hover {
-            background: #732d91;
-        }
+        .modal-box .modal-copy-handle:hover { background: #732d91; }
 
         /* No results */
         .no-results {
@@ -650,7 +727,12 @@
         }
 
         /* Responsive */
-        @media (max-width: 600px) {
+        @media (max-width: 768px) {
+            .filter-section {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
             .header h1 { font-size: 1.6rem; }
             .search-box input { width: 130px; }
             .search-box input:focus { width: 180px; }
@@ -658,27 +740,21 @@
             .modal-box { padding: 1.5rem; }
             .card-actions button,
             .card-actions a {
-                font-size: 0.78rem;
-                padding: 0.5rem 0.5rem;
-                min-width: 60px;
+                font-size: 0.75rem;
+                padding: 0.4rem 0.4rem;
+                min-width: 55px;
             }
-            .copy-popup {
-                min-width: 140px;
-                left: 50%;
-                transform: translateX(-50%);
-            }
-            .filter-tabs {
-                border-radius: 30px;
-                padding: 0.5rem 0.8rem;
-                gap: 0.3rem;
-                overflow-x: auto;
-                flex-wrap: nowrap;
-            }
-            .filter-tabs button {
-                padding: 0.3rem 0.9rem;
-                font-size: 0.8rem;
-                white-space: nowrap;
-            }
+            .copy-popup { min-width: 140px; }
+            .platform-filters { gap: 0.3rem; }
+            .platform-filters button { padding: 0.2rem 0.7rem; font-size: 0.7rem; }
+            .tag-filters .tag-option { padding: 0.2rem 0.6rem; font-size: 0.7rem; }
+        }
+
+        @media (max-width: 480px) {
+            .header { flex-direction: column; align-items: stretch; }
+            .header-controls { flex-direction: column; }
+            .search-box input { width: 100%; }
+            .search-box input:focus { width: 100%; }
         }
     </style>
 </head>
@@ -689,7 +765,7 @@
 
         <!-- HEADER -->
         <div class="header">
-            <h1><i class="fas fa-link" style="margin-right: 0.4rem;"></i> Link Hub</h1>
+            <h1><i class="fas fa-tags" style="margin-right: 0.4rem;"></i> Link Hub</h1>
             <div class="header-controls">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
@@ -701,13 +777,27 @@
             </div>
         </div>
 
-        <!-- FILTER TABS -->
-        <div class="filter-tabs" id="filterTabs">
-            <button class="active" data-platform="all"><i class="fas fa-th-list"></i> All</button>
-            <button data-platform="instagram"><i class="fab fa-instagram"></i> Instagram</button>
-            <button data-platform="youtube"><i class="fab fa-youtube"></i> YouTube</button>
-            <button data-platform="snapchat"><i class="fab fa-snapchat"></i> Snapchat</button>
-            <button data-platform="telegram"><i class="fab fa-telegram"></i> Telegram</button>
+        <!-- FILTER SECTION -->
+        <div class="filter-section">
+            <!-- Platform Filter -->
+            <div class="filter-group">
+                <label><i class="fas fa-globe"></i> Platform</label>
+                <div class="platform-filters" id="platformFilters">
+                    <button class="active" data-platform="all">All</button>
+                    <button data-platform="instagram"><i class="fab fa-instagram"></i> Insta</button>
+                    <button data-platform="youtube"><i class="fab fa-youtube"></i> YouTube</button>
+                    <button data-platform="snapchat"><i class="fab fa-snapchat"></i> Snap</button>
+                    <button data-platform="telegram"><i class="fab fa-telegram"></i> Telegram</button>
+                </div>
+            </div>
+
+            <!-- Tag Filter -->
+            <div class="filter-group">
+                <label><i class="fas fa-tags"></i> Tags (click to toggle)</label>
+                <div class="tag-filters" id="tagFilters">
+                    <!-- Will be generated from data -->
+                </div>
+            </div>
         </div>
 
         <!-- STATS -->
@@ -728,6 +818,7 @@
             <div class="modal-icon" id="modalIcon"><i class="fab fa-instagram"></i></div>
             <div class="modal-handle" id="modalHandle">@username</div>
             <div class="modal-url" id="modalUrl">https://instagram.com/...</div>
+            <div class="modal-tags" id="modalTags"></div>
             <div class="modal-actions">
                 <a href="#" target="_blank" class="modal-visit" id="modalVisitBtn"><i class="fas fa-external-link-alt"></i> Visit</a>
                 <button class="modal-copy-link" id="modalCopyLinkBtn"><i class="fas fa-link"></i> Copy Link</button>
@@ -738,36 +829,63 @@
 
     <script>
         // ----------------------------------------------
-        // DATA – All Platforms
+        // DATA – All Links with Tags
         // ----------------------------------------------
         const profiles = [
             // ----- INSTAGRAM -----
-            { handle: "humanitywood", url: "https://www.instagram.com/humanitywood", platform: "Instagram" },
-            { handle: "savehumanity_now", url: "https://www.instagram.com/savehumanity_now", platform: "Instagram" },
-            { handle: "books.forpurpose", url: "https://www.instagram.com/books.forpurpose", platform: "Instagram" },
-            { handle: "____.unfiltered", url: "https://www.instagram.com/____.unfiltered", platform: "Instagram" },
-            { handle: "films.forpurpose", url: "https://www.instagram.com/films.forpurpose", platform: "Instagram" },
-            { handle: "deepmeaning.project", url: "https://www.instagram.com/deepmeaning.project", platform: "Instagram" },
-            { handle: "____.perspectives", url: "https://www.instagram.com/____.perspectives", platform: "Instagram" },
-            { handle: "_xxucky", url: "https://www.instagram.com/_xxucky", platform: "Instagram" },
-            { handle: "shark_.slayer_99", url: "https://www.instagram.com/shark_.slayer_99", platform: "Instagram" },
-            
+            { handle: "humanitywood", url: "https://www.instagram.com/humanitywood", platform: "Instagram", tags: ["IMP"] },
+            { handle: "savehumanity_now", url: "https://www.instagram.com/savehumanity_now", platform: "Instagram", tags: ["IMP"] },
+            { handle: "books.forpurpose", url: "https://www.instagram.com/books.forpurpose", platform: "Instagram", tags: ["IMP"] },
+            { handle: "____.unfiltered", url: "https://www.instagram.com/____.unfiltered", platform: "Instagram", tags: ["IMP"] },
+            { handle: "films.forpurpose", url: "https://www.instagram.com/films.forpurpose", platform: "Instagram", tags: ["IMP"] },
+            { handle: "deepmeaning.project", url: "https://www.instagram.com/deepmeaning.project", platform: "Instagram", tags: ["IMP"] },
+            { handle: "____.perspectives", url: "https://www.instagram.com/____.perspectives", platform: "Instagram", tags: ["IMP"] },
+            { handle: "_xxucky", url: "https://www.instagram.com/_xxucky", platform: "Instagram", tags: ["Personal"] },
+            { handle: "shark_.slayer_99", url: "https://www.instagram.com/shark_.slayer_99", platform: "Instagram", tags: ["Personal"] },
+            { handle: "lcky0512", url: "https://www.instagram.com/lcky0512", platform: "Instagram", tags: ["Personal"] },
+
             // ----- YOUTUBE -----
-            { handle: "wearemature", url: "https://youtube.com/@wearemature", platform: "YouTube" },
-            { handle: "darksideof-india", url: "https://youtube.com/@darksideof-india", platform: "YouTube" },
-            { handle: "youtubeplaylisthindi", url: "https://youtube.com/@youtubeplaylisthindi", platform: "YouTube" },
-            { handle: "humanitywood_yt", url: "https://youtube.com/@humanitywood", platform: "YouTube" },
-            
+            { handle: "wearemature", url: "https://youtube.com/@wearemature", platform: "YouTube", tags: ["IMP"] },
+            { handle: "darksideof-india", url: "https://youtube.com/@darksideof-india", platform: "YouTube", tags: ["IMP"] },
+            { handle: "youtubeplaylisthindi", url: "https://youtube.com/@youtubeplaylisthindi", platform: "YouTube", tags: ["IMP"] },
+            { handle: "humanitywood", url: "https://youtube.com/@humanitywood", platform: "YouTube", tags: ["IMP"] },
+            { handle: "lckyfitnesschallenge", url: "https://youtube.com/@lckyfitnesschallenge", platform: "YouTube", tags: ["IMP"] },
+            { handle: "lcky0512_music", url: "https://youtube.com/@lcky0512", platform: "YouTube", tags: ["Music"] },
+            { handle: "youtubebestmusic-10on10", url: "https://youtube.com/@youtubebestmusic-10on10", platform: "YouTube", tags: ["IMP"] },
+            { handle: "cityofslowed", url: "https://www.youtube.com/@cityofslowed", platform: "YouTube", tags: ["Music"] },
+            { handle: "bornformusic", url: "https://www.youtube.com/@bornformusic", platform: "YouTube", tags: ["Music"] },
+            { handle: "bestslowreverbsong", url: "https://www.youtube.com/@bestslowreverbsong", platform: "YouTube", tags: ["Music"] },
+            { handle: "lovesongsplaylist", url: "https://www.youtube.com/@lovesongsplaylist", platform: "YouTube", tags: ["Music"] },
+            { handle: "techwith-lcky", url: "https://www.youtube.com/@techwith-lcky", platform: "YouTube", tags: ["Creator"] },
+            { handle: "theadarshchhatra", url: "https://www.youtube.com/@theadarshchhatra", platform: "YouTube", tags: ["IMP"] },
+            { handle: "donotbuylaptop", url: "https://www.youtube.com/@donotbuylaptop", platform: "YouTube", tags: ["Creator"] },
+            { handle: "laviecare", url: "https://www.youtube.com/@laviecare", platform: "YouTube", tags: ["MLM"] },
+            { handle: "udaansuretv", url: "https://www.youtube.com/@udaansuretv", platform: "YouTube", tags: ["MLM"] },
+            { handle: "winnersclubofficial", url: "https://www.youtube.com/@winnersclubofficial", platform: "YouTube", tags: ["MLM"] },
+
             // ----- SNAPCHAT -----
-            { handle: "lalit.lalit123", url: "https://www.snapchat.com/add/lalit.lalit123", platform: "Snapchat" },
-            
+            { handle: "lalit.lalit123", url: "https://www.snapchat.com/add/lalit.lalit123", platform: "Snapchat", tags: ["Personal"] },
+
             // ----- TELEGRAM -----
-            { handle: "Aham_bhrahmasmi", url: "https://t.me/Aham_bhrahmasmi", platform: "Telegram" },
-            { handle: "One_in_a_millio_nn", url: "https://t.me/One_in_a_millio_nn", platform: "Telegram" },
-            { handle: "nothing4nothingg", url: "https://t.me/nothing4nothingg", platform: "Telegram" }
+            { handle: "Aham_bhrahmasmi", url: "https://t.me/Aham_bhrahmasmi", platform: "Telegram", tags: ["Personal"] },
+            { handle: "One_in_a_millio_nn", url: "https://t.me/One_in_a_millio_nn", platform: "Telegram", tags: ["Personal"] },
+            { handle: "nothing4nothingg", url: "https://t.me/nothing4nothingg", platform: "Telegram", tags: ["Personal"] },
+            { handle: "thinkprovoking", url: "https://t.me/thinkprovoking", platform: "Telegram", tags: ["Group"] },
+            { handle: "Heartbeat_Society", url: "https://t.me/Heartbeat_Society", platform: "Telegram", tags: ["Group"] },
+            { handle: "The_world_of_sexa", url: "https://t.me/The_world_of_sexa", platform: "Telegram", tags: ["Group"] }
         ];
 
-        // Platform-specific icon map
+        // Tag color mapping
+        const tagColors = {
+            'IMP': 'tag-imp',
+            'Personal': 'tag-personal',
+            'Music': 'tag-music',
+            'Creator': 'tag-creator',
+            'MLM': 'tag-mlm',
+            'Group': 'tag-group'
+        };
+
+        // Platform icons
         const platformIcons = {
             'Instagram': 'fa-instagram',
             'YouTube': 'fa-youtube',
@@ -783,14 +901,15 @@
         const countDisplay = document.getElementById('countDisplay');
         const toast = document.getElementById('toast');
         const darkToggle = document.getElementById('darkToggle');
-        const filterTabs = document.getElementById('filterTabs');
+        const platformFilters = document.getElementById('platformFilters');
+        const tagFilters = document.getElementById('tagFilters');
 
-        // Modal refs
         const modalOverlay = document.getElementById('modalOverlay');
         const closeModalBtn = document.getElementById('closeModalBtn');
         const modalHandle = document.getElementById('modalHandle');
         const modalUrl = document.getElementById('modalUrl');
         const modalIcon = document.getElementById('modalIcon');
+        const modalTags = document.getElementById('modalTags');
         const modalVisitBtn = document.getElementById('modalVisitBtn');
         const modalCopyLinkBtn = document.getElementById('modalCopyLinkBtn');
         const modalCopyHandleBtn = document.getElementById('modalCopyHandleBtn');
@@ -798,18 +917,50 @@
         // ----------------------------------------------
         // STATE
         // ----------------------------------------------
-        let currentPlatform = 'all';
+        let selectedPlatform = 'all';
+        let selectedTags = new Set();
 
         // ----------------------------------------------
-        // RENDER FUNCTION
+        // GET UNIQUE TAGS
         // ----------------------------------------------
-        function renderCards(searchText = '', platform = 'all') {
-            const query = searchText.toLowerCase().trim();
-            
+        function getUniqueTags() {
+            const tagSet = new Set();
+            profiles.forEach(p => p.tags.forEach(t => tagSet.add(t)));
+            return Array.from(tagSet).sort();
+        }
+
+        // ----------------------------------------------
+        // RENDER TAG FILTERS
+        // ----------------------------------------------
+        function renderTagFilters() {
+            const tags = getUniqueTags();
+            let html = '';
+            tags.forEach(tag => {
+                const colorClass = tagColors[tag] || '';
+                html += `
+                    <label class="tag-option" data-tag="${tag}">
+                        <input type="checkbox" value="${tag}" />
+                        <span class="tag ${colorClass}">${tag}</span>
+                    </label>
+                `;
+            });
+            tagFilters.innerHTML = html;
+        }
+
+        // ----------------------------------------------
+        // RENDER CARDS
+        // ----------------------------------------------
+        function renderCards() {
+            const query = searchInput.value.toLowerCase().trim();
+            const platform = selectedPlatform;
+            const tags = selectedTags;
+
             const filtered = profiles.filter(p => {
-                const matchesSearch = p.handle.toLowerCase().includes(query) || p.url.toLowerCase().includes(query);
+                const matchesSearch = p.handle.toLowerCase().includes(query) || 
+                                     p.url.toLowerCase().includes(query);
                 const matchesPlatform = platform === 'all' || p.platform.toLowerCase() === platform.toLowerCase();
-                return matchesSearch && matchesPlatform;
+                const matchesTags = tags.size === 0 || p.tags.some(t => tags.has(t));
+                return matchesSearch && matchesPlatform && matchesTags;
             });
 
             countDisplay.textContent = filtered.length;
@@ -821,42 +972,43 @@
 
             let html = '';
             filtered.forEach((p, index) => {
-                const displayHandle = p.handle;
                 const platformClass = p.platform.toLowerCase();
                 const iconClass = platformIcons[p.platform] || 'fa-link';
-                // For YouTube, handle display might have @, but we show as is.
-                // Build the display username (remove @ for clean look if needed, but keeping original)
                 const displayUrl = p.url.replace('https://', '').replace('http://', '');
                 
+                // Tags HTML
+                let tagsHtml = '';
+                p.tags.forEach(tag => {
+                    const colorClass = tagColors[tag] || '';
+                    tagsHtml += `<span class="tag ${colorClass}">${tag}</span>`;
+                });
+
                 html += `
                     <div class="card platform-${platformClass}" data-index="${index}">
                         <div class="card-header">
                             <div class="platform-icon"><i class="fab ${iconClass}"></i></div>
                             <div class="info">
-                                <div class="handle">
-                                    @${displayHandle}
-                                    <span class="platform-tag">${p.platform}</span>
-                                </div>
-                                <div class="username">${displayUrl}</div>
+                                <div class="handle">@${p.handle}</div>
+                                <div class="url-display">${displayUrl}</div>
                             </div>
                         </div>
+                        <div class="card-tags">${tagsHtml}</div>
                         <div class="card-actions">
-                            <button class="copy-btn" data-url="${p.url}" data-handle="${displayHandle}">
+                            <button class="copy-btn" data-url="${p.url}" data-handle="${p.handle}">
                                 <i class="fas fa-copy"></i> Copy
                             </button>
-                            <button class="preview-btn" data-url="${p.url}" data-handle="${displayHandle}" data-platform="${p.platform}">
+                            <button class="preview-btn" data-url="${p.url}" data-handle="${p.handle}" data-platform="${p.platform}" data-tags="${p.tags.join(',')}">
                                 <i class="fas fa-eye"></i> Preview
                             </button>
                             <a href="${p.url}" target="_blank" class="visit-btn">
                                 <i class="fas fa-external-link-alt"></i> Visit
                             </a>
                         </div>
-                        <!-- Copy Popup -->
                         <div class="copy-popup" id="popup-${index}">
-                            <button class="popup-link-btn" data-url="${p.url}" data-handle="${displayHandle}">
+                            <button class="popup-link-btn" data-url="${p.url}" data-handle="${p.handle}">
                                 <i class="fas fa-link"></i> Full Link
                             </button>
-                            <button class="popup-handle-btn" data-handle="${displayHandle}">
+                            <button class="popup-handle-btn" data-handle="${p.handle}">
                                 <i class="fas fa-at"></i> @Handle
                             </button>
                         </div>
@@ -882,7 +1034,7 @@
         }
 
         // ----------------------------------------------
-        // COPY FUNCTION
+        // COPY
         // ----------------------------------------------
         function copyToClipboard(text, successMsg) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -918,22 +1070,30 @@
         }
 
         // ----------------------------------------------
-        // MODAL LOGIC
+        // MODAL
         // ----------------------------------------------
         let currentModalHandle = '';
         let currentModalUrl = '';
 
-        function openModal(handle, url, platform) {
+        function openModal(handle, url, platform, tagsStr) {
             currentModalHandle = handle;
             currentModalUrl = url;
             modalHandle.textContent = `@${handle}`;
             modalUrl.textContent = url;
             modalVisitBtn.href = url;
-            
-            // Set icon
+
             const iconClass = platformIcons[platform] || 'fa-link';
             modalIcon.innerHTML = `<i class="fab ${iconClass}"></i>`;
-            
+
+            // Tags in modal
+            const tagArray = tagsStr ? tagsStr.split(',') : [];
+            let tagsHtml = '';
+            tagArray.forEach(tag => {
+                const colorClass = tagColors[tag] || '';
+                tagsHtml += `<span class="tag ${colorClass}">${tag}</span>`;
+            });
+            modalTags.innerHTML = tagsHtml;
+
             modalOverlay.classList.add('active');
         }
 
@@ -948,30 +1108,27 @@
             const target = e.target.closest('button, a');
             if (!target) return;
 
-            // ----- COPY BUTTON (toggle popup) -----
             if (target.classList.contains('copy-btn')) {
                 e.stopPropagation();
                 const card = target.closest('.card');
                 if (!card) return;
                 const popup = card.querySelector('.copy-popup');
                 if (!popup) return;
-
                 closeAllPopups();
                 popup.classList.toggle('active');
                 return;
             }
 
-            // ----- PREVIEW BUTTON -----
             if (target.classList.contains('preview-btn')) {
                 const url = target.getAttribute('data-url');
                 const handle = target.getAttribute('data-handle');
                 const platform = target.getAttribute('data-platform');
+                const tags = target.getAttribute('data-tags') || '';
                 closeAllPopups();
-                openModal(handle, url, platform);
+                openModal(handle, url, platform, tags);
                 return;
             }
 
-            // ----- POPUP LINK BUTTON -----
             if (target.classList.contains('popup-link-btn') || target.closest('.popup-link-btn')) {
                 const btn = target.classList.contains('popup-link-btn') ? target : target.closest('.popup-link-btn');
                 const url = btn.getAttribute('data-url');
@@ -981,7 +1138,6 @@
                 return;
             }
 
-            // ----- POPUP HANDLE BUTTON -----
             if (target.classList.contains('popup-handle-btn') || target.closest('.popup-handle-btn')) {
                 const btn = target.classList.contains('popup-handle-btn') ? target : target.closest('.popup-handle-btn');
                 const handle = btn.getAttribute('data-handle');
@@ -991,7 +1147,6 @@
             }
         });
 
-        // Click outside to close popups
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.copy-popup') && !e.target.closest('.copy-btn')) {
                 closeAllPopups();
@@ -999,20 +1154,43 @@
         });
 
         // ----------------------------------------------
-        // FILTER LOGIC
+        // PLATFORM FILTER
         // ----------------------------------------------
-        filterTabs.addEventListener('click', (e) => {
+        platformFilters.addEventListener('click', (e) => {
             const btn = e.target.closest('button');
             if (!btn) return;
             const platform = btn.getAttribute('data-platform');
             if (!platform) return;
 
-            // Update active class
-            filterTabs.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            platformFilters.querySelectorAll('button').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
-            currentPlatform = platform;
-            renderCards(searchInput.value, currentPlatform);
+            selectedPlatform = platform;
+            renderCards();
+            closeAllPopups();
+        });
+
+        // ----------------------------------------------
+        // TAG FILTER (Multiple selection)
+        // ----------------------------------------------
+        tagFilters.addEventListener('click', (e) => {
+            const label = e.target.closest('.tag-option');
+            if (!label) return;
+            
+            const tag = label.getAttribute('data-tag');
+            if (!tag) return;
+
+            label.classList.toggle('active');
+            const checkbox = label.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+
+            if (checkbox.checked) {
+                selectedTags.add(tag);
+            } else {
+                selectedTags.delete(tag);
+            }
+
+            renderCards();
             closeAllPopups();
         });
 
@@ -1037,7 +1215,7 @@
         });
 
         // ----------------------------------------------
-        // DARK MODE TOGGLE
+        // DARK MODE
         // ----------------------------------------------
         let darkMode = false;
         darkToggle.addEventListener('click', () => {
@@ -1058,14 +1236,15 @@
         // ----------------------------------------------
         // SEARCH
         // ----------------------------------------------
-        searchInput.addEventListener('input', (e) => {
-            renderCards(e.target.value, currentPlatform);
+        searchInput.addEventListener('input', () => {
+            renderCards();
             closeAllPopups();
         });
 
         // ----------------------------------------------
         // INIT
         // ----------------------------------------------
+        renderTagFilters();
         renderCards();
 
         document.addEventListener('keydown', (e) => {
